@@ -1,0 +1,115 @@
+{
+  "preset_id": "research-consulting",
+  "name": "投研 / 咨询 / 法务与学术研究版",
+  "tagline": "一手信源分级、法域与时效锚定、报告底稿与客观事实彻底解耦",
+  "target_audience": "行业研究员、投资分析、管理咨询顾问、律师/合规专员、高校科研人员",
+  "wiki_config": {
+    "schema_version": "2.0",
+    "truth_dir": "truth",
+    "projects_dir": "projects",
+    "raw_dir": "raw",
+    "drafts_dir": "drafts",
+    "archive_dir": "archive",
+    "index_filename": "INDEX.md",
+    "log_filename": "log.md",
+    "naming_mode": "any-no-spaces",
+    "auto_crystallize": "hybrid",
+    "crystallize_prompt": "end-of-task",
+    "stale_days": 90,
+    "max_log_entries": 150,
+    "max_yaml_lines": 18,
+    "max_doc_lines": 280,
+    "max_doc_h2": 8,
+    "check_drift": true,
+    "code_roots": ["."],
+    "required_yaml_keys": [
+      "type",
+      "domain",
+      "status",
+      "verified-by",
+      "updated",
+      "related"
+    ],
+    "allowed_types": [
+      "overview",
+      "domain",
+      "system",
+      "concept",
+      "reference",
+      "playbook",
+      "adr"
+    ],
+    "allowed_statuses": [
+      "confirmed",
+      "partial",
+      "template"
+    ],
+    "evidence_tags": [
+      "一手公告",
+      "多源交叉",
+      "法规原文"
+    ],
+    "require_evidence_tag": true,
+    "noise_patterns": [
+      {
+        "pattern": "修正记录|纠错记录|自我纠错",
+        "tag": "process-correction-noise"
+      },
+      {
+        "pattern": "(?<![A-Za-z])(?:TODO|TBD|WIP)(?![A-Za-z])|未核实传闻|待求证假设",
+        "tag": "planning-residue"
+      }
+    ],
+    "allowed_line_patterns": [
+      "严禁混入|不含未核实|噪声扫描规则"
+    ]
+  },
+  "starter_domains": [
+    {
+      "dir": "topics",
+      "title": "专题底稿与客观论据",
+      "description": "按标的、行业、法域或课题沉淀经多源交叉验证的数据、条文与事实框架"
+    }
+  ],
+  "starter_docs": [
+    {
+      "id": "source_policy",
+      "rel_path": "信源评级与引用规范.md",
+      "rel_path_en": "source-tiers-and-citation-policy.md",
+      "type": "overview",
+      "domain": "root",
+      "verified_by": "primary-source",
+      "related_ids": [
+        "metrics_dict",
+        "topic_sample"
+      ],
+      "body": "# 信源评级与引用规范\n\n> **模板说明**：定义研究工作的证据权重、引用格式、适用法域与利益冲突披露规则。确认后将 `status` 改为 `confirmed`。\n\n## 1. 信源分级标准\n- **T1 一手原件**：法定公告、年报、法规/判例原文、原始论文与实验数据集（原件归档 `raw/`）。\n- **T2 多源交叉**：两家以上独立权威研究机构或一线专家访谈相互印证。\n- **T3 待证线索**：仅存 `drafts/` 或 `projects/`，严禁进入 `truth/`。\n\n## 2. 必备披露要素\n- 涉及法律/监管条文时，正文须显式标注 **适用司法辖区** 与 **生效/修订日期**；\n- 涉及投研或第三方报告引用时，须注明 **潜在利益冲突或赞助声明**。\n- 关联参考：{{link:metrics_dict}}、{{link:topic_sample}}。\n"
+    },
+    {
+      "id": "metrics_dict",
+      "rel_path": "指标口径与术语词典.md",
+      "rel_path_en": "metrics-and-definitions.md",
+      "type": "reference",
+      "domain": "root",
+      "verified_by": "primary-source",
+      "related_ids": [
+        "source_policy",
+        "topic_sample"
+      ],
+      "body": "# 指标口径与术语词典\n\n> **模板说明**：固定财务指标、统计口径、法律要件与实验评估公式，防止跨专题对比出现口径漂移。\n\n| 概念 / 指标 | 权威口径与计算公式 | 适用范围 / 原始出处 |\n|---|---|---|\n| 示例核心指标 | 替换为真实定义与口径 | 遵循 {{link:source_policy}}，应用于 {{link:topic_sample}} |\n"
+    },
+    {
+      "id": "topic_sample",
+      "rel_path": "topics/专题研究底稿范例.md",
+      "rel_path_en": "topics/topic-research-brief.md",
+      "type": "domain",
+      "domain": "topics",
+      "verified_by": "primary-source",
+      "related_ids": [
+        "source_policy",
+        "metrics_dict"
+      ],
+      "body": "# 专题研究底稿范例\n\n> **模板说明**：将跨项目复用的客观事实沉淀于此；面向特定客户的交付报告或待投稿稿件留在 `projects/`。\n\n## 1. 客观事实与引用锚点\n- 依据 {{link:source_policy}} 与 {{link:metrics_dict}}，关键数据后标注 `[一手公告 [[raw原件名]] §章节]` 或 `[法规原文 法域/生效日]`。\n\n## 2. 口径分歧与边界说明\n- 客观并列不同权威机构的测算差异与前提假设，不强行抹平分歧。\n"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "preset_id": "general",
+  "name": "通用知识管理 / 超级个体与内容运营版",
+  "tagline": "把项目复盘、内容选题SOP、客户沟通与一手素材沉淀为可复用的个人知识资产",
+  "target_audience": "超级个体、内容创作者、运营与增长、顾问/自由职业者、知识工作者",
+  "wiki_config": {
+    "schema_version": "2.0",
+    "truth_dir": "truth",
+    "projects_dir": "projects",
+    "raw_dir": "raw",
+    "drafts_dir": "drafts",
+    "archive_dir": "archive",
+    "index_filename": "INDEX.md",
+    "log_filename": "log.md",
+    "naming_mode": "any-no-spaces",
+    "auto_crystallize": "hybrid",
+    "crystallize_prompt": "end-of-task",
+    "stale_days": 90,
+    "max_log_entries": 150,
+    "max_yaml_lines": 18,
+    "max_doc_lines": 280,
+    "max_doc_h2": 8,
+    "check_drift": true,
+    "code_roots": ["."],
+    "required_yaml_keys": [
+      "type",
+      "domain",
+      "status",
+      "verified-by",
+      "updated",
+      "related"
+    ],
+    "allowed_types": [
+      "overview",
+      "domain",
+      "system",
+      "concept",
+      "reference",
+      "playbook",
+      "adr"
+    ],
+    "allowed_statuses": [
+      "confirmed",
+      "partial",
+      "template"
+    ],
+    "evidence_tags": [
+      "实战复盘",
+      "一手出处",
+      "数据核验"
+    ],
+    "require_evidence_tag": true,
+    "noise_patterns": [
+      {
+        "pattern": "修正记录|纠错记录|自我纠错",
+        "tag": "process-correction-noise"
+      },
+      {
+        "pattern": "(?<![A-Za-z])(?:TODO|TBD|WIP)(?![A-Za-z])|待定灵感|未验证设想",
+        "tag": "planning-residue"
+      }
+    ],
+    "allowed_line_patterns": [
+      "严禁混入|不含未验证|噪声扫描规则"
+    ]
+  },
+  "starter_domains": [
+    {
+      "dir": "playbooks",
+      "title": "复盘方法论与标准SOP",
+      "description": "经实战跑通的内容生产、客户跟进、活动转化与项目复盘流程"
+    },
+    {
+      "dir": "assets",
+      "title": "高频素材与权威信源库",
+      "description": "长期复用的一手数据出处、案例卡片与渠道规则"
+    }
+  ],
+  "starter_docs": [
+    {
+      "id": "persona",
+      "rel_path": "个人定位与受众画像.md",
+      "rel_path_en": "positioning-and-audience.md",
+      "type": "overview",
+      "domain": "root",
+      "verified_by": "practice",
+      "related_ids": [
+        "voice_guide",
+        "content_sop"
+      ],
+      "body": "# 个人定位与受众画像\n\n> **模板说明**：沉淀你的长期定位、核心读者/客户画像与差异化价值，让 AI 协助写作或策划时无需反复交代背景。替换后改为 `status: confirmed`。\n\n## 1. 受众与价值定位\n- **核心人群**：替换为你的真实受众画像与典型痛点。\n- **核心交付**：替换为你的代表产品、服务或内容专栏。\n\n## 2. 协作导航\n- 对外表达与禁区见 {{link:voice_guide}}；标准执行流程见 {{link:content_sop}}。\n"
+    },
+    {
+      "id": "voice_guide",
+      "rel_path": "对外口径与表达红线.md",
+      "rel_path_en": "tone-and-glossary.md",
+      "type": "reference",
+      "domain": "root",
+      "verified_by": "practice",
+      "related_ids": [
+        "persona",
+        "source_bank"
+      ],
+      "body": "# 对外口径与表达红线\n\n> **模板说明**：统一常用术语、数据统计口径、品牌语气与禁踩红线，保证不同渠道输出风格一致。\n\n| 主题 | 标准表述 / 口径 | 禁区与说明 |\n|---|---|---|\n| 语气风格（示例） | 替换为你的风格要求 | 关联定位 {{link:persona}} 与素材出处 {{link:source_bank}} |\n"
+    },
+    {
+      "id": "content_sop",
+      "rel_path": "playbooks/内容生产与复盘SOP.md",
+      "rel_path_en": "playbooks/content-production-sop.md",
+      "type": "playbook",
+      "domain": "playbooks",
+      "verified_by": "practice",
+      "related_ids": [
+        "persona",
+        "voice_guide",
+        "source_bank"
+      ],
+      "body": "# 内容生产与复盘SOP\n\n> **模板说明**：记录一套已经跑出正反馈的选题、撰写、分发与复盘清单。\n\n## 1. 执行步骤\n1. 对齐受众痛点（{{link:persona}}）与表达口径（{{link:voice_guide}}）；\n2. 在 `projects/` 建立单期选题草稿，引用 {{link:source_bank}} 中核验过的一手资料；\n3. 发布 7 天后复盘数据，将验证有效的规律以 `[实战复盘]` 标签沉淀回本页。\n"
+    },
+    {
+      "id": "source_bank",
+      "rel_path": "assets/一手素材与数据出处.md",
+      "rel_path_en": "assets/verified-sources-and-cases.md",
+      "type": "reference",
+      "domain": "assets",
+      "verified_by": "primary-source",
+      "related_ids": [
+        "voice_guide",
+        "content_sop"
+      ],
+      "body": "# 一手素材与数据出处\n\n> **模板说明**：归档高复用率的行业报告数据、真实客户案例与平台规则，原始文件统一存放在 `raw/`。\n\n## 1. 核验素材清单\n- 每条数据或案例须注明 `[一手出处]` 或 `[数据核验]` 及对应年份，供 {{link:content_sop}} 与 {{link:voice_guide}} 直接引用。\n"
+    }
+  ]
+}

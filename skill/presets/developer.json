@@ -1,0 +1,120 @@
+{
+  "preset_id": "developer",
+  "name": "软件工程师 / 独立开发者版",
+  "tagline": "沉淀多仓服务拓扑、线上故障根因与架构决策（ADR），让 AI 编码助手少踩历史暗坑",
+  "target_audience": "全栈工程师、后端/前端架构师、独立开发者、重度 AI 编程用户",
+  "wiki_config": {
+    "schema_version": "2.0",
+    "truth_dir": "truth",
+    "projects_dir": "projects",
+    "raw_dir": "raw",
+    "drafts_dir": "drafts",
+    "archive_dir": "archive",
+    "index_filename": "INDEX.md",
+    "log_filename": "log.md",
+    "naming_mode": "any-no-spaces",
+    "auto_crystallize": "hybrid",
+    "crystallize_prompt": "end-of-task",
+    "stale_days": 90,
+    "max_log_entries": 150,
+    "max_yaml_lines": 18,
+    "max_doc_lines": 280,
+    "max_doc_h2": 8,
+    "check_drift": true,
+    "code_roots": ["."],
+    "required_yaml_keys": [
+      "type",
+      "domain",
+      "status",
+      "verified-by",
+      "updated",
+      "related"
+    ],
+    "allowed_types": [
+      "overview",
+      "domain",
+      "system",
+      "concept",
+      "reference",
+      "playbook",
+      "adr"
+    ],
+    "allowed_statuses": [
+      "confirmed",
+      "partial",
+      "template"
+    ],
+    "evidence_tags": [
+      "源码核验",
+      "线上实测",
+      "ADR决议"
+    ],
+    "require_evidence_tag": true,
+    "noise_patterns": [
+      {
+        "pattern": "修正记录|纠错记录|自我纠错",
+        "tag": "process-correction-noise"
+      },
+      {
+        "pattern": "(?<![A-Za-z])(?:TODO|FIXME|TBD|WIP)(?![A-Za-z])|待定重构|草案RFC",
+        "tag": "planning-residue"
+      }
+    ],
+    "allowed_line_patterns": [
+      "严禁混入|不含未合并|噪声扫描规则"
+    ]
+  },
+  "starter_domains": [
+    {
+      "dir": "architecture",
+      "title": "服务架构与数据契约",
+      "description": "核心服务调用链、存储模型、鉴权边界与外部依赖契约"
+    },
+    {
+      "dir": "runbooks",
+      "title": "故障复盘与架构决策（ADR）",
+      "description": "已证实的线上故障根因、环境配置限制以及不可随意推翻的设计取舍"
+    }
+  ],
+  "starter_docs": [
+    {
+      "id": "eng_map",
+      "rel_path": "工程全景与代码地图.md",
+      "rel_path_en": "engineering-code-map.md",
+      "type": "overview",
+      "domain": "root",
+      "verified_by": "code",
+      "related_ids": [
+        "arch_core",
+        "adr_runbook"
+      ],
+      "body": "# 工程全景与代码地图\n\n> **模板说明**：汇总代码仓库、运行时依赖、构建与测试命令，让 AI 编码前快速摸清全局。替换真实信息后将 `status` 改为 `confirmed`。\n\n## 1. 仓库与命令索引\n| 模块 | 运行时 | 测试 / 构建命令 | 关联文档 |\n|---|---|---|---|\n| `core-service`（示例） | Python 3.12 / FastAPI | `pytest -q` | {{link:arch_core}} |\n\n## 2. 协作约定\n- 未合并的 RFC、技术调研与重构评估留在 `projects/`；上线验证后再沉淀入 `truth/`。\n- 历史不可触碰的约束详见 {{link:adr_runbook}}。\n"
+    },
+    {
+      "id": "arch_core",
+      "rel_path": "architecture/核心服务与调用契约.md",
+      "rel_path_en": "architecture/core-service-contracts.md",
+      "type": "system",
+      "domain": "architecture",
+      "verified_by": "code",
+      "related_ids": [
+        "eng_map",
+        "adr_runbook"
+      ],
+      "body": "# 核心服务与调用契约\n\n> **模板说明**：记录线上真实调用链路、幂等键设计与数据所有权。每条结论请附真实源码路径与行号。\n\n## 1. 请求拓扑（示例）\n```mermaid\nflowchart LR\n    Client[\"客户端\"] --> Edge[\"边缘网关\"]\n    Edge --> Core[\"业务服务\"]\n    Core --> Store[(\"关系型主库\")]\n```\n\n## 2. 契约边界\n- 结合 {{link:eng_map}} 与 {{link:adr_runbook}} 补充真实的接口超时、重试与幂等规则（标注 `[源码核验 file:line]`）。\n"
+    },
+    {
+      "id": "adr_runbook",
+      "rel_path": "runbooks/故障根因与ADR记录.md",
+      "rel_path_en": "runbooks/incidents-and-adr.md",
+      "type": "adr",
+      "domain": "runbooks",
+      "verified_by": "code",
+      "related_ids": [
+        "eng_map",
+        "arch_core"
+      ],
+      "body": "# 故障根因与ADR记录\n\n> **模板说明**：记录“为什么采用当前实现（ADR）”以及“线上踩过哪些环境/协议限制”，避免后续重构把防坑逻辑误删。\n\n## 1. ⚠️ 已知限制与历史故障\n- （示例）上游回调存在乱序重试，消费端必须基于业务事件号去重（架构位置见 {{link:arch_core}}）。\n\n## 2. 架构决策摘要（ADR）\n- 记录决策背景、权衡结果与生效前提，关联总览见 {{link:eng_map}}。\n"
+    }
+  ]
+}

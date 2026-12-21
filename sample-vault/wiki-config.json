@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "wiki_title": "青禾会员与预约平台 — FactLedger 示例库",
+  "preset": "product-manager",
+  "truth_dir": "truth",
+  "projects_dir": "projects",
+  "raw_dir": "raw",
+  "drafts_dir": "drafts",
+  "archive_dir": "archive",
+  "index_filename": "INDEX.md",
+  "log_filename": "log.md",
+  "naming_mode": "any-no-spaces",
+  "auto_crystallize": "hybrid",
+  "crystallize_prompt": "end-of-task",
+  "stale_days": 90,
+  "max_log_entries": 150,
+  "max_yaml_lines": 18,
+  "max_doc_lines": 280,
+  "max_doc_h2": 8,
+  "check_drift": true,
+  "code_roots": ["."],
+  "required_yaml_keys": [
+    "type",
+    "domain",
+    "status",
+    "verified-by",
+    "updated",
+    "related"
+  ],
+  "allowed_types": [
+    "overview",
+    "domain",
+    "system",
+    "concept",
+    "reference",
+    "playbook",
+    "adr"
+  ],
+  "allowed_statuses": [
+    "confirmed",
+    "partial",
+    "template"
+  ],
+  "evidence_tags": [
+    "源码核验",
+    "业务确认",
+    "线上实测"
+  ],
+  "require_evidence_tag": true,
+  "noise_patterns": [
+    {
+      "pattern": "修正记录|纠错记录|自我纠错|历史误写",
+      "tag": "process-correction-noise"
+    },
+    {
+      "pattern": "(?<![A-Za-z])(?:TODO|TBD|WIP)(?![A-Za-z])|待评审草案|拟定方案|待拍板",
+      "tag": "planning-residue"
+    }
+  ],
+  "allowed_line_patterns": [
+    "严禁混入|不含待定|噪声扫描规则"
+  ],
+  "ignored_wikilinks": [
+    "INDEX",
+    "log"
+  ]
+}

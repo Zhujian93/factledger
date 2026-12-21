@@ -1,0 +1,13 @@
+---
+description: FactLedger 本地证据型知识库协作规则（按需先查、四层隔离、证据锚定）
+globs:
+alwaysApply: true
+---
+
+# FactLedger 协作约定
+
+- **知识库位置**：`{{WIKI_ROOT}}/`（总索引：`{{WIKI_ROOT}}/{{INDEX_FILENAME}}`，配置：`{{WIKI_ROOT}}/wiki-config.json`）
+- **按需先查**：仅当任务涉及知识库覆盖领域时，先经总索引 → 域索引查阅现行事实，避免臆断。
+- **四层隔离**：仅带证据标签（{{EVIDENCE_TAGS}}）的已证实事实写入 `truth/`；在研方案放 `projects/`；草稿放 `drafts/`；原件归档 `raw/` 永不改动。
+- **沉淀与体检**：遵循 `factledger` Skill 与 `wiki-config.json` 中的 `auto_crystallize` / `crystallize_prompt` 设置；大改后运行 `python3 "{{LINT_SCRIPT}}" --root "{{WIKI_ROOT}}"` 校验健康度。
+- **每轮收尾自检（Fact-in-the-Loop，无需等待 Skill 显式触发）**：每次查代码、改实现或核对原件准备结束回复前自检新事实；默认 `hybrid` 模式下，带精确源码/原件锚点的现行事实静默写入 `truth/` 并附 `[已静默记账]` 一行简报，口述或存疑结论末尾附 `[待确认记账]` 询问确认，未定草案留 `projects/`，纯闲聊静默跳过。

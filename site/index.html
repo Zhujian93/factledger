@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FactLedger（事实账本）— Fact-in-the-Loop（事实在回路）AI 知识库套件</title>
+  <meta
+    name="description"
+    content="Fact-in-the-Loop（事实在回路）：给你的 AI 工作台装一位静默的事实记录员。查清的实证顺路记成 Markdown，过程讨论物理隔离，存疑的轮末轻声问你一句再落盘。MIT 协议完全开源。"
+  />
+  <meta property="og:title" content="FactLedger（事实账本）— Fact-in-the-Loop（事实在回路）" />
+  <meta
+    property="og:description"
+    content="老系统边迭代边点亮真相地图：确定实证静默记账，存疑内容轮末轻声确认，人机共读本地 Markdown。MIT 协议完全开源。"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">FL</span>
+        <span>FactLedger</span>
+        <span class="brand-sub">事实账本 v2.2</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#pain">真实痛点</a>
+        <a href="#compare">效果对比</a>
+        <a href="#positioning">竞品定位</a>
+        <a href="#architecture">四层隔离</a>
+        <a href="#presets">行业预设</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a href="https://github.com/Zhujian93/factledger" target="_blank" rel="noopener" class="btn btn-primary">GitHub 开源免费</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Fact-in-the-Loop（事实在回路）· MIT 开源 · 人机共读 Markdown · 零第三方依赖
+          </div>
+          <h1>
+            知识沉淀，不该靠人反复提醒 AI。
+            <span class="hero-sub-hook">不提醒没积累，提醒了嫌烦，还总把过程讨论记成事实。</span>
+          </h1>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-desc">
+              <span class="hero-lead">给你的 AI 工作台，装一位静默的事实记录员。</span>
+              把 <strong>FactLedger</strong> 挂进 Claude Code / Cursor / Antigravity / WorkBuddy：查清的实证顺路记成 Markdown，过程讨论物理隔离，拿不准的轮末轻声问你一句再落盘；三层渐进预加载主入口瘦身 71%，源码改动通过 <code>[DRIFT]</code> 主动提醒复核，超长文档通过 <code>[OVERSIZE]</code> 提醒拆分——人看得懂，AI 省 Token 精准查。
+            </p>
+            <div class="hero-actions">
+              <a href="#pain" class="btn btn-primary">看它怎么顺路帮你记账</a>
+              <a href="#package" class="btn btn-secondary">下载 v2.2.0 技能包</a>
+            </div>
+            <div class="hero-meta">
+              <span>✓ 确定实证静默记 · 存疑轮末才问</span>
+              <span>✓ 渐进预加载省 71% 入口体积 · 零工具小白引导</span>
+              <span>✓ MIT 开源免费 · 不覆盖已有规则</span>
+            </div>
+          </div>
+
+          <div class="terminal" aria-label="使用效果与工作流演示">
+            <div class="term-header">
+              <div class="term-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="term-tabs" role="tablist">
+                <button class="term-tab active" data-tab="daily" type="button">日常怎么用</button>
+                <button class="term-tab" data-tab="install" type="button">一句话安装</button>
+                <button class="term-tab" data-tab="drift" type="button">变更提醒</button>
+                <button class="term-tab" data-tab="fix" type="button">自动整理</button>
+              </div>
+            </div>
+            <div class="term-body">
+              <div class="term-cmd-row">
+                <div>
+                  <span class="term-prompt">&gt; </span>
+                  <code id="term-cmd">帮我查下锁座超时为什么是 15 分钟？（正常提需求，不用提知识库）</code>
+                </div>
+                <button id="term-copy" class="copy-btn" type="button">复制</button>
+              </div>
+              <pre id="term-output" class="term-output">AI 正常完成你的代码排查后，FactLedger 在轮末自动收尾：
+
+<span class="term-ok">[已静默记账]</span> 源码实证「Redis 延迟队列 900s 超时释放」
+  → 已顺路写入《02-课程预约与核销生命周期》，并附源码行号锚点
+
+<span class="term-amber">[待确认记账]</span> 对话中口头提到的「大客户可手动豁免」
+  → 请确认这是线上既定现状还是临时设想？你回“确认”我再落盘</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Story + Silent Recorder Demo -->
+    <section id="pain" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">WHY IT HURTS</div>
+          <h2>人工梳理太痛苦，静态文档又一定会腐化</h2>
+          <p>
+            新项目容易写着写着欠下文档债，<strong>接手没有 100% 准确历史文档的老项目尤其痛</strong>——一次性人工梳理工作量极大，而真实业务还在随着迭代不断变化。没有顺路记录与主动提醒更新机制，任何文档最终都会沦为过期废纸：
+          </p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <div class="pain-num">PAIN 01</div>
+            <h3>一次性梳理太痛苦，只能细水长流一点点吃透</h3>
+            <p>面对历史代码与业务默契，没人能在第一天全部理清。最现实的路径是在日常一个个小迭代里顺路查清、顺路记下，让真相地图慢慢亮起来。</p>
+          </article>
+          <article class="pain-card">
+            <div class="pain-num">PAIN 02</div>
+            <h3>干活时顾不上当保姆，全自动又怕乱记非事实</h3>
+            <p>脑子全在想需求和 Bug，不可能每轮都提醒 AI“记什么、别记什么”。需要一个静默助手：确定的实证顺手记，存疑的一轮结束问你一句再落盘。</p>
+          </article>
+          <article class="pain-card">
+            <div class="pain-num">PAIN 03</div>
+            <h3>真相会随迭代变化，没人提醒更新很快就会腐化</h3>
+            <p>线上规则改了、旧方案黄了，静态笔记立刻失效。FactLedger 会在代码/口径变动与超期时主动提醒并协助覆写最新态，让账本始终与现实同步。</p>
+          </article>
+        </div>
+
+        <div class="chat-demo" aria-label="一轮对话结束时的静默记录员示意演示">
+          <div class="chat-demo-bar">
+            <span>Fact-in-the-Loop（事实在回路）对话实录（示意演示） · 平时静默记账，存疑才唤人拍板</span>
+            <span class="chat-demo-status">auto_crystallize: hybrid</span>
+          </div>
+          <div class="chat-demo-body">
+            <div class="chat-bubble chat-user">
+              <div class="chat-role">你（正在工作台里和 AI 排查一个小需求）</div>
+              “帮我查下 <code>booking-svc</code> 里 2 号教室为什么不能同时排私教和团课。对了，刚才财务林晓口头确认说免费体验券跨店核销是不给现金分账的；另外业务那边下个月可能想试点共享教室，先帮我看下改造成本。”
+            </div>
+            <div class="chat-bubble chat-ai">
+              <div class="chat-role">AI 助手（正常完成你的任务，并在回复最底部附带 FactLedger 静默记录员动作）</div>
+              <div>
+                已定位根因：<code>booking_db.room_slots</code> 存在 <code>(store_id, room_id, start_ts)</code> 唯一索引，当前线上强制整间教室独占；若要支持共享教室，需要拆分子区域字段并改造排班冲突校验……（此处为正常改代码/分析回复）
+              </div>
+              <div class="chat-footer-notes">
+                <div class="recorder-line silent">
+                  <span class="recorder-badge">[已静默记账]</span>
+                  刚从源码核实的“教室时间段唯一索引独占限制”已顺路写入 <code>[[历史技术限制与暗坑]]</code>（证据：<code>booking-svc/migrations/004_room_slots.sql:19</code>），并已同步索引与日志。
+                </div>
+                <div class="recorder-line ask">
+                  <span class="recorder-badge">[待确认记账 · 轮末轻声问]</span>
+                  识别到 2 条新信息，请确认后再落盘：<br />
+                  1. 「免费体验券跨店核销不触发现金分账」→ 是否属于<strong>线上既定现状</strong>？确认后我记入 <code>[[03-退改签与门店结算口径]]</code>；<br />
+                  2. 「下个月试点共享教室」→ 识别为<strong>未上线规划</strong>，已隔离保留在 <code>projects/</code>，不会污染 <code>truth/</code>。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Human + Agent Dual Read -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HUMAN + AGENT CO-READABLE</div>
+          <h2>人也能看，AI 也能看：不是黑盒记忆，而是越迭代越厚的活文档</h2>
+          <p>
+            每一次小需求迭代，你的老系统地图就亮起一块。FactLedger 沉淀的不是只有机器能读的向量碎片，而是人机共读的本地 Markdown 资产。
+          </p>
+        </div>
+
+        <div class="dual-grid">
+          <article class="dual-card">
+            <h3>给人看：两个月后的自己 &amp; 新接手的同事一眼看懂</h3>
+            <ul>
+              <li><strong>结论先行（人话导读）</strong>：打开任意一篇文档，先用自然语言讲清规则、边界和 <code>⚠️ 已知限制</code>；</li>
+              <li><strong>Obsidian 零插件可视化</strong>：双链关系图谱看清模块联动，阅读视图原生渲染 Mermaid 状态机与服务拓扑；</li>
+              <li><strong>演进账本可追溯</strong>：<code>truth/log.md</code> 倒序记录每次迭代摸清的新事实，不再“改完就忘为什么这么定”。</li>
+            </ul>
+          </article>
+          <article class="dual-card">
+            <h3>给 AI 看：两跳精准定位，带着证据行号干活</h3>
+            <ul>
+              <li><strong>极低 Token 开销</strong>：通过 <code>INDEX.md</code> 分层路由直达目标域，配合 <code>SKILL.md</code> 三层渐进式预加载，省积分不盲扫；</li>
+              <li><strong>每条结论带证据锚点</strong>：精确指向 <code>repo/file:line</code> 或 <code>raw/</code> 原件章节，AI 回答有理有据；</li>
+              <li><strong>自动化保鲜提醒</strong>：<code>lint_wiki.py</code> 持续监控超期未复核、断链、漏索引与草稿污染，随系统演进自动提醒更新。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning vs Personal Agent vs Graphify -->
+    <section id="positioning" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">POSITIONING</div>
+          <h2>为什么做成工作台插件，而不是独立 Personal Agent 或纯代码图谱？</h2>
+          <p>
+            市面上的记忆助手和代码图谱工具（如 GitHub 高星 Skill <code>Graphify</code>）各自擅长不同层面。下表清晰区分三者边界——其中 FactLedger 与代码图谱工具更是天然互补。
+          </p>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width:16%;">对比维度</th>
+                <th style="width:27%;">独立 Personal Agent / 黑盒 Memory</th>
+                <th style="width:27%;">静态代码图谱工具（如 Graphify）</th>
+                <th class="col-fl" style="width:30%;">FactLedger（工作台事实账本）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>解决的核心问题</strong></td>
+                <td>跨对话记住个人偏好与聊天摘要</td>
+                <td>用 AST 解析已有代码与文档的静态依赖，减少 grep Token</td>
+                <td class="col-fl"><strong>老系统迭代中的动态事实治理</strong>：顺路沉淀代码里没写的业务口径、隐性坑点与真相边界</td>
+              </tr>
+              <tr>
+                <td><strong>能否拿到现场证据</strong></td>
+                <td>游离在聊天窗口，看不到你正在改的代码和文件行号</td>
+                <td>擅长代码与文档结构映射，不主攻线下口头约定与审批流沉淀</td>
+                <td class="col-fl"><strong>直接在工作台现场取证</strong>，把 <code>file:line</code> 源码实证与业务确认口径合二为一</td>
+              </tr>
+              <tr>
+                <td><strong>面对“未上线草案”</strong></td>
+                <td>极易把随口讨论的假设当成长期事实永久记住</td>
+                <td>定位为全仓代码/文档图谱索引（并非专门的事实与草案状态隔离层）</td>
+                <td class="col-fl"><strong>确定静默记 + 存疑轮末问 + 四层隔离</strong>，未定方案锁在 <code>projects/</code> 绝不污染真相</td>
+              </tr>
+              <tr>
+                <td><strong>人类可读与可控性</strong></td>
+                <td>多为云端/向量黑盒，记错难发现、难彻底清理</td>
+                <td>生成面向开发者的图谱报告与结构化导出</td>
+                <td class="col-fl"><strong>100% 本地白盒 Markdown</strong>，人用 Obsidian 可直接阅读编辑，且带 <code>lint --fix</code> 自动体检</td>
+              </tr>
+              <tr>
+                <td><strong>协同关系</strong></td>
+                <td>需额外养独立 Agent / 额外成本</td>
+                <td><strong>高度互补，可叠加使用</strong>（它管代码静态地图，我管业务动态真相）</td>
+                <td class="col-fl">零后台常驻、零额外 API 费，一套本地目录跨 Claude Code / Cursor / Antigravity / Codex 复用</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before vs After -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">BEFORE VS AFTER</div>
+          <h2>同一个老系统问题，装与没装差别有多大？</h2>
+          <p>
+            以下回答效果为基于内置虚构示例库 <code>sample-vault</code>（青禾会员与预约平台）编写的<strong>示意演示</strong>。点击右侧按钮切换查看区别。
+          </p>
+        </div>
+
+        <div class="compare-box">
+          <div class="compare-controls">
+            <div class="prompt-pill">
+              <span>提问</span>
+              “2 号教室现在能不能混排私教和团课？另外免费体验券跨店核销怎么分账？”
+            </div>
+            <div class="toggle-group" role="tablist">
+              <button class="toggle-btn" data-mode="before" type="button">未装 FactLedger</button>
+              <button class="toggle-btn active" data-mode="after" type="button">已装 FactLedger</button>
+            </div>
+          </div>
+
+          <div id="compare-slot" class="compare-panel is-after">
+            <span class="compare-tag">使用 FactLedger 后 · 证据锚定回答</span>
+            <p>“<strong>目前线上不支持混排</strong>：教室排班表存在 <code>(store_id, room_id, start_ts)</code> 唯一索引，同一教室同一时段仅限 1 节课程 <span class="evidence-chip">[源码核验 booking-svc/migrations/004_room_slots.sql:19]</span>。混排仅在 <code>projects/2026Q4-私教团课混排改造</code> 评审中，尚未上线。”</p>
+            <ul>
+              <li><strong>跨店分账口径</strong>：付费通用次卡按 <strong>85% 履约店 / 15% 售卡店</strong>分账；<strong>免费体验券 0% 现金分账</strong>，仅计入教练课时绩效 <span class="evidence-chip">[业务确认 [[2026-11-05-财务结算口径确认邮件]] §1]</span>。</li>
+              <li><strong>自动避坑</strong>：两跳索引直达 <code>truth/</code>，在研草案被物理隔离在 <code>projects/</code>，彻底杜绝拿废案当现实。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four-Layer Isolation -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FOUR-LAYER ARCHITECTURE</div>
+          <h2>四层物理隔离 + 自动化门禁，防止账本越记越脏</h2>
+          <p>
+            一边顺路积累，一边靠物理分层和 <code>lint_wiki.py</code> 持续把关，确保文档长到几十上百篇后依然清晰可靠。
+          </p>
+        </div>
+
+        <div class="layers-grid">
+          <article class="layer-card">
+            <div class="layer-path">raw/</div>
+            <h3>只读原件库</h3>
+            <p>存放访谈原稿、财务确认邮件、公告、法规、截图与原始导出，保留最原始的事实出处。</p>
+            <div class="layer-rule">铁律：只读归档，永不改写原件</div>
+          </article>
+          <article class="layer-card">
+            <div class="layer-path">drafts/</div>
+            <h3>灵感与草稿区</h3>
+            <p>低门槛随手记录碎片想法、未整理笔记与复用模板，随时记录无心理负担。</p>
+            <div class="layer-rule">铁律：不作为 AI 权威事实依据</div>
+          </article>
+          <article class="layer-card layer-projects">
+            <div class="layer-path">projects/</div>
+            <h3>在研工作区</h3>
+            <p>进行中的需求方案、评审草案、调研底稿按独立目录存放；收尾走 Archive 抢救事实并冷归档。</p>
+            <div class="layer-rule">铁律：未落地内容绝不污染真相层</div>
+          </article>
+          <article class="layer-card featured">
+            <div class="layer-path">truth/</div>
+            <h3>已验证事实层（SSOT）</h3>
+            <p>唯一真相源。每篇确认文档均带证据标签、精确锚点与 Obsidian 双链，并由 Linter 持续把关。</p>
+            <div class="layer-rule">铁律：无证据不入库，纠错直写最新态</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">ENGINEERING GRADE</div>
+          <h2>不止是一份 Prompt，而是真正可验证的工程套件</h2>
+          <p>全部基于 Python 3.9+ 标准库，零第三方依赖，跨 macOS / Windows / Linux 开箱即用。</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon">Progressive Load</span>
+            <h3>三层渐进预加载 + 零工具小白引导</h3>
+            <p><code>SKILL.md</code> 主入口瘦身 <strong>71%</strong>，配合 <code>references/</code> 子手册按需单文件懒加载；首次打开技能 0 工具调用直接输出大白话 1/2/3/4 引导卡片，告别一调用就狂烧积分。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">Hooks + Rules</span>
+            <h3>八大工作台机制兜底，不靠模型“想起来”</h3>
+            <p>常驻 <code>AGENTS.md</code> 嵌入轮末自检；原生适配 <strong>Claude Code / Antigravity / Cursor / Codex / Trae / Qoder / WorkBuddy / Kiro</strong> 的 <code>Stop</code> 与 <code>SessionStart</code> Hooks，防误触发阈值可调。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">[DRIFT]</span>
+            <h3>源码证据漂移检测，代码改了立刻告警</h3>
+            <p>自动解析文档里的 <code>file:line</code> 锚点并比对 Git 提交与工作区改动，一旦被引用的代码在文档更新后发生变动，立即报 <code>[DRIFT]</code> 提醒复核。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">[OVERSIZE]</span>
+            <h3>超长提醒拆分 + 分层索引省 Token</h3>
+            <p>单篇超过阈值（默认 280 行或 8 个章节）自动报 <code>[OVERSIZE]</code> 提醒按域拆分重排索引，让 AI 每次两跳只读 1–2 篇，不加载巨无霸文件浪费 Token。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">[EVIDENCE] &amp; --fix</span>
+            <h3>证据覆盖率硬指标 + 一键自愈</h3>
+            <p>统计全库证据标签覆盖率、拦截 <code>truth/</code> 误链草稿，兼容 Obsidian 完整语法与 BOM/GBK 容错；支持 <code>--fix --dry-run</code> 一键补登索引与规范 YAML。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">install &amp; Archive</span>
+            <h3>一键无损安装 + 废弃项目安全归档</h3>
+            <p>标记块注入绝不覆盖已有 <code>AGENTS.md</code> 与 <code>settings.json</code>；项目完结或取消时先抢救已证实事实写入 <code>truth/</code>，再默认移入 <code>archive/</code>，绝不直接 <code>rm</code> 丢资料。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presets -->
+    <section id="presets" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">BUILT-IN PRESETS</div>
+          <h2>主打老系统产品研发迭代，附赠 3 套高频场景预设</h2>
+          <p>4 套预设全部自带中文与英文（<code>en-kebab</code>）双文件名映射，支持自定义 <code>INDEX.md</code> 或 <code>CLAUDE.md</code> 索引名。</p>
+        </div>
+
+        <div class="preset-tabs" role="tablist">
+          <button class="preset-tab active" data-preset="pm" type="button">产品经理 / 复杂系统（主打）</button>
+          <button class="preset-tab" data-preset="dev" type="button">软件工程师 / 独立开发者</button>
+          <button class="preset-tab" data-preset="general" type="button">超级个体 / 内容与运营</button>
+          <button class="preset-tab" data-preset="research" type="button">投研 / 咨询 / 法务与学术</button>
+        </div>
+
+        <div id="preset-detail" class="preset-detail"></div>
+      </div>
+    </section>
+
+    <!-- Open Source Package Contents -->
+    <section id="package" class="section">
+      <div class="container">
+        <div class="package-card">
+          <div>
+            <div class="eyebrow" style="color: var(--term-green);">OPEN SOURCE · MIT LICENSE</div>
+            <h2>完整套件交付清单（v2.2）</h2>
+            <p>
+              全部文件均为本地可读、可改的纯文本与 Python 标准库源码，无任何联网遥测，你的知识资产 100% 留在自己电脑上。
+            </p>
+            <ul class="check-list">
+              <li><code>skill/SKILL.md</code> 轻量总控（瘦身 71%）</li>
+              <li><code>skill/references/</code> 三层按需子手册</li>
+              <li><code>skill/hooks/</code> 八大工作台原生 Hooks</li>
+              <li><code>install.py</code> 一键安装与无损卸载器</li>
+              <li><code>init_wiki.py</code> 防覆盖初始化脚手架</li>
+              <li><code>lint_wiki.py</code> 含 <code>[DRIFT]</code> / <code>[OVERSIZE]</code> 与 <code>--fix</code></li>
+              <li>4 套中英文双命名行业开箱预设</li>
+              <li><code>sample-vault/</code> 100% 证据覆盖率示例库</li>
+            </ul>
+          </div>
+
+          <div class="package-cta">
+            <span class="status-pill">v2.2.0 · MIT 协议开源</span>
+            <h3>免费获取 FactLedger</h3>
+            <p>
+              FactLedger 现已基于 <strong>MIT License 完全开源</strong>。可直接下载技能上传包导入 WorkBuddy / 技能市场，或前往 GitHub 获取完整套件、提 Issue 与点 Star。
+            </p>
+            <a href="https://github.com/Zhujian93/factledger/releases/download/v2.2.0/factledger-skill-v2.2.0.zip" class="btn btn-primary" style="margin-bottom:10px;">下载 v2.2.0 技能包 (.zip)</a>
+            <a href="https://github.com/Zhujian93/factledger" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;background:transparent;color:#e6ece9;border-color:#3a4a44;">前往 GitHub 仓库 / 提 Issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>常见问题</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>支持哪些 AI 工具和操作系统？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              支持 <strong>Claude Code、Antigravity、Cursor、Codex、字节 Trae、阿里 Qoder、腾讯 WorkBuddy、AWS Kiro</strong> 及所有遵循 <code>.agents/skills</code> 规范的工具（上述八大本地工作台均内置 <code>Stop</code> + <code>SessionStart</code> 原生 Hooks 自动注入）；配套 Python 脚本仅使用 Python 3.9+ 标准库，原生运行在 macOS、Windows 与 Linux 上，不需要安装任何第三方依赖包。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>AI 会不会未经我同意，把随口聊的设想乱写进真相库？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不会。默认模式为 <code>auto_crystallize: "hybrid"</code>：只有带精确源码行号或原件章节的客观现行事实才会顺路静默记账（并在末尾一行透明汇报）；凡涉及口头背景、存疑结论或未上线想法，都会在一轮对话结束时先轻声向你确认，绝不擅自污染 <code>truth/</code>。你也可以随时改成纯手动 <code>off</code> 或全询问 <code>ask</code>。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>刚装完打开技能会不会狂烧 Token / 积分？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不会。v2.2 采用<strong>三层渐进式预加载</strong>，<code>SKILL.md</code> 主入口仅保留轻量路由（体积直降 71%），详细步骤按需单文件懒加载。直接点开技能或问“这是干啥的”时严禁调用任何扫目录/跑脚本工具（0 工具调用），直接输出小白引导卡片；轮末 <code>Stop</code> Hook 默认阈值也提高至 <code>--min-tool-calls 4</code>，轻度问答绝不触发额外推理。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>需要购买 Obsidian 付费会员或安装第三方插件吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不需要。直接使用免费的 Obsidian 桌面端打开本地知识库目录，即可零插件使用关系图谱（Graph View）查看双链网络，并在阅读视图中原生渲染 Mermaid 架构图与状态机。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>我已经有很多零散旧笔记了，必须从零开始建库吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不需要。FactLedger 内置 <strong>Migrate（已有笔记批量导入向导）</strong>，会先帮你的旧 Obsidian 仓库或 Notion 导出目录盘点分流，将原始参考放入 <code>raw/</code>、在研草案放入 <code>projects/</code>，再分批提炼常青事实进入 <code>truth/</code>。
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>我的项目里已经有 AGENTS.md 或 CLAUDE.md，安装会覆盖吗？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">
+              不会。<code>install.py</code> 会使用 <code>&lt;!-- factledger:start --&gt;</code> 与 <code>&lt;!-- factledger:end --&gt;</code> 标记块安全追加规则，保留你原有的全部配置；运行 <code>python3 install.py --uninstall</code> 时也只会精准剥离该标记块，不删你的任何笔记和原有规则。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>FactLedger（事实账本）v2.2</strong> — Fact-in-the-Loop（事实在回路）· 100% 本地人机共读 Markdown</div>
+      <div>
+        <a href="https://github.com/Zhujian93/factledger" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://github.com/Zhujian93/factledger/issues" target="_blank" rel="noopener">Issues 反馈</a> ·
+        MIT License
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

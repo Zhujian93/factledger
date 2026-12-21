@@ -1,0 +1,147 @@
+{
+  "preset_id": "product-manager",
+  "name": "产品经理 / 复杂系统研发协作版（主打深度版）",
+  "tagline": "解决多端复杂系统迭代中的 AI 失忆与方案串味：源码核验 + 业务确认双轨留证",
+  "target_audience": "B端/SaaS/中后台产品经理、业务架构师、跨端研发协作团队、AI 辅助撰写方案与原型团队",
+  "wiki_config": {
+    "schema_version": "2.0",
+    "truth_dir": "truth",
+    "projects_dir": "projects",
+    "raw_dir": "raw",
+    "drafts_dir": "drafts",
+    "archive_dir": "archive",
+    "index_filename": "INDEX.md",
+    "log_filename": "log.md",
+    "naming_mode": "any-no-spaces",
+    "auto_crystallize": "hybrid",
+    "crystallize_prompt": "end-of-task",
+    "stale_days": 90,
+    "max_log_entries": 150,
+    "max_yaml_lines": 18,
+    "max_doc_lines": 280,
+    "max_doc_h2": 8,
+    "check_drift": true,
+    "code_roots": ["."],
+    "required_yaml_keys": [
+      "type",
+      "domain",
+      "status",
+      "verified-by",
+      "updated",
+      "related"
+    ],
+    "allowed_types": [
+      "overview",
+      "domain",
+      "system",
+      "concept",
+      "reference",
+      "playbook",
+      "adr"
+    ],
+    "allowed_statuses": [
+      "confirmed",
+      "partial",
+      "template"
+    ],
+    "evidence_tags": [
+      "源码核验",
+      "业务确认",
+      "线上实测"
+    ],
+    "require_evidence_tag": true,
+    "noise_patterns": [
+      {
+        "pattern": "修正记录|纠错记录|自我纠错|历史误写",
+        "tag": "process-correction-noise"
+      },
+      {
+        "pattern": "(?<![A-Za-z])(?:TODO|TBD|WIP)(?![A-Za-z])|待评审草案|拟定方案|待拍板",
+        "tag": "planning-residue"
+      }
+    ],
+    "allowed_line_patterns": [
+      "严禁混入|不含待定|噪声扫描规则"
+    ]
+  },
+  "starter_domains": [
+    {
+      "dir": "system",
+      "title": "系统架构与界面规范",
+      "description": "多端服务拓扑、历史技术限制、页面框架与可复用前端组件手册"
+    },
+    {
+      "dir": "business",
+      "title": "核心业务域真相",
+      "description": "按业务域拆分的已落地规则、生命周期、计费口径与权限边界（仅存现状，不存未定方案）"
+    }
+  ],
+  "starter_docs": [
+    {
+      "id": "overview",
+      "rel_path": "业务全景与端侧职责.md",
+      "rel_path_en": "business-overview-and-roles.md",
+      "type": "overview",
+      "domain": "root",
+      "verified_by": "business",
+      "related_ids": [
+        "glossary",
+        "system_map"
+      ],
+      "body": "# 业务全景与端侧职责\n\n> **模板说明**：本页用于沉淀产品矩阵、各终端边界与角色权限分工。请将占位内容替换为你的真实系统后，将 YAML 中的 `status` 改为 `confirmed`。\n\n## 1. 终端与角色边界\n| 终端 / 门户 | 服务角色 | 核心职责 | 关联系统文档 |\n|---|---|---|---|\n| 运营后台（示例） | 运营 / 客服 / 财务 | 权益配置、工单审批、结算对账 | {{link:system_map}} |\n| 会员小程序（示例） | 终端会员 | 权益领取、预约核销、自助退改 | {{link:glossary}} |\n\n## 2. 事实与在研边界\n- 本层（`truth/`）仅记录经过 `[源码核验]`、`[业务确认]` 或 `[线上实测]` 的既定规则。\n- 新需求草案、评审纪要与交互原型统一放在 `projects/<项目名>/`。\n"
+    },
+    {
+      "id": "glossary",
+      "rel_path": "统一业务词典.md",
+      "rel_path_en": "domain-glossary.md",
+      "type": "reference",
+      "domain": "root",
+      "verified_by": "business",
+      "related_ids": [
+        "overview",
+        "core_domain"
+      ],
+      "body": "# 统一业务词典\n\n> **模板说明**：固定高频业务名词的唯一口径，消除跨团队沟通和 AI 写作时的歧义。替换真实定义后将 `status` 改为 `confirmed`。\n\n| 术语 | 唯一业务定义 | 易混淆对比 / 备注 |\n|---|---|---|\n| 权益模板 vs 会员持券（示例） | 替换为你的真实业务定义 | 关联总览 {{link:overview}} 与规则 {{link:core_domain}} |\n"
+    },
+    {
+      "id": "system_map",
+      "rel_path": "system/系统地图与历史限制.md",
+      "rel_path_en": "system/system-map-and-constraints.md",
+      "type": "system",
+      "domain": "system",
+      "verified_by": "code",
+      "related_ids": [
+        "overview",
+        "ui_spec",
+        "core_domain"
+      ],
+      "body": "# 系统地图与历史限制\n\n> **模板说明**：登记各代码仓库、服务边界以及客观存在的历史技术约束，防止新方案撞上隐性边界。\n\n## 1. 服务与仓库清单\n| 服务 / 仓库 | 技术栈 | 负责域 | 主责文档 |\n|---|---|---|---|\n| `member-api`（示例） | Go / PostgreSQL | 会员等级、积分与权益账本 | {{link:core_domain}} |\n| `ops-portal`（示例） | TypeScript / React | 后台运营配置门户 | {{link:ui_spec}} |\n\n## 2. ⚠️ 已知限制\n- （示例）异步对账任务每晚 02:00 批处理，实时看板存在 T+1 延迟（补充真实证据：`[源码核验 repo/path:line]`）。\n"
+    },
+    {
+      "id": "ui_spec",
+      "rel_path": "system/界面规范与复用组件.md",
+      "rel_path_en": "system/ui-spec-and-components.md",
+      "type": "system",
+      "domain": "system",
+      "verified_by": "code",
+      "related_ids": [
+        "system_map"
+      ],
+      "body": "# 界面规范与复用组件\n\n> **模板说明**：记录线上系统的导航层级、列表/弹窗交互约定与已封装组件路径，让 AI 输出原型时贴合现有视觉与交互。\n\n## 1. 布局与视觉基调\n- 按你的真实后台补充导航布局、品牌主色与表单校验规范；系统架构见 {{link:system_map}}。\n\n## 2. 已封装公共组件\n| 组件名称 | 代码路径 | 交互边界与限制 |\n|---|---|---|\n| 异步导出任务栏（示例） | `src/shared/ExportDrawer` | 单次导出上限、下载链接有效期与权限控制 |\n"
+    },
+    {
+      "id": "core_domain",
+      "rel_path": "business/01-核心业务规则范例.md",
+      "rel_path_en": "business/01-core-business-rules.md",
+      "type": "domain",
+      "domain": "business",
+      "verified_by": "code+business",
+      "related_ids": [
+        "overview",
+        "glossary",
+        "system_map"
+      ],
+      "body": "# 01-核心业务规则范例\n\n> **模板说明**：单业务域主责文档（SSOT）示范，演示「自然语言结论 + Mermaid 生命周期 + 证据锚点」结构。接手真实业务后可重命名并改为 `status: confirmed`。\n\n## 1. 预约单生命周期（示例）\n```mermaid\nstateDiagram-v2\n    [*] --> Pending\n    Pending : \"待确认\"\n    Confirmed : \"已锁定\"\n    Completed : \"已履约\"\n    Cancelled : \"已取消\"\n    Pending --> Confirmed : \"资源锁定成功\"\n    Pending --> Cancelled : \"超时未确认\"\n    Confirmed --> Completed : \"现场核销\"\n```\n\n## 2. 规则口径与证据锚点\n- 关联背景见 {{link:overview}}、术语口径见 {{link:glossary}}、底层服务见 {{link:system_map}}。\n- 替换为真实规则时，每条关键约束后注明 `[源码核验 path/file:line]` 或 `[业务确认 YYYY-MM-DD]`。\n"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factledger.local/schemas/wiki-config.schema.json",
+  "title": "FactLedger Vault Configuration",
+  "description": "Configuration schema for a FactLedger (事实账本) local knowledge base.",
+  "type": "object",
+  "required": [
+    "truth_dir",
+    "projects_dir",
+    "raw_dir",
+    "drafts_dir",
+    "index_filename",
+    "log_filename",
+    "naming_mode"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "default": "2.0"
+    },
+    "wiki_title": {
+      "type": "string",
+      "description": "Display title of the knowledge base."
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["product-manager", "developer", "general", "research-consulting"]
+    },
+    "truth_dir": {
+      "type": "string",
+      "default": "truth",
+      "description": "Directory for verified facts (Single Source of Truth)."
+    },
+    "projects_dir": {
+      "type": "string",
+      "default": "projects",
+      "description": "Directory for active initiatives, drafts-in-progress, and proposals."
+    },
+    "raw_dir": {
+      "type": "string",
+      "default": "raw",
+      "description": "Read-only archive for original source documents."
+    },
+    "drafts_dir": {
+      "type": "string",
+      "default": "drafts",
+      "description": "Scratchpad and reusable templates."
+    },
+    "archive_dir": {
+      "type": "string",
+      "default": "archive",
+      "description": "Archive folder for retired projects and rotated logs."
+    },
+    "index_filename": {
+      "type": "string",
+      "default": "INDEX.md",
+      "pattern": "^[^/\\\\]+\\.md$",
+      "description": "Index entry filename (e.g., INDEX.md or CLAUDE.md)."
+    },
+    "log_filename": {
+      "type": "string",
+      "default": "log.md",
+      "pattern": "^[^/\\\\]+\\.md$",
+      "description": "Reverse-chronological change ledger filename."
+    },
+    "naming_mode": {
+      "type": "string",
+      "enum": ["any-no-spaces", "zh", "en-kebab"],
+      "default": "any-no-spaces"
+    },
+    "auto_crystallize": {
+      "type": "string",
+      "enum": ["hybrid", "ask", "on", "off"],
+      "default": "hybrid",
+      "description": "hybrid (default): silently record verified code/source facts with a one-line note and ask at turn end when uncertain; ask: always propose first; on: write verified facts directly; off: manual only."
+    },
+    "crystallize_prompt": {
+      "type": "string",
+      "enum": ["end-of-task", "every-turn", "off"],
+      "default": "end-of-task",
+      "description": "Cadence for proposing new durable background facts to the user."
+    },
+    "stale_days": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 90,
+      "description": "Days after which an unreviewed fact triggers a staleness warning (0 disables)."
+    },
+    "max_log_entries": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 150
+    },
+    "max_yaml_lines": {
+      "type": "integer",
+      "minimum": 8,
+      "default": 18
+    },
+    "max_doc_lines": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 280,
+      "description": "Line count threshold above which a truth/ doc triggers an [OVERSIZE] split suggestion (0 disables)."
+    },
+    "max_doc_h2": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 8,
+      "description": "H2 heading count threshold above which a truth/ doc triggers an [OVERSIZE] split suggestion (0 disables)."
+    },
+    "check_drift": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, verify referenced code anchors against git log/status to detect [DRIFT]."
+    },
+    "code_roots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["."],
+      "description": "Repository root paths (relative to wiki root's parent or wiki root) used to resolve code anchors."
+    },
+    "required_yaml_keys": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["type", "domain", "status", "verified-by", "updated", "related"]
+    },
+    "allowed_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["overview", "domain", "system", "concept", "reference", "playbook", "adr"]
+    },
+    "allowed_statuses": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["confirmed", "partial", "template"]
+    },
+    "evidence_tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Recognized evidence tags used to verify fact grounding."
+    },
+    "require_evidence_tag": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, confirmed docs in truth/ without any evidence tag emit an [EVIDENCE] warning."
+    },
+    "noise_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "tag"],
+        "properties": {
+          "pattern": { "type": "string" },
+          "tag": { "type": "string" }
+        }
+      }
+    },
+    "allowed_line_patterns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ignored_wikilinks": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
